@@ -1,0 +1,402 @@
+/* ==========================================================================
+   DESIGN SYSTEM CONFIGURATION (Premium Carbon Theme Tokens)
+   ========================================================================== */
+:root {
+    --bg-main: #f8fafc;          
+    --surface: #ffffff;          
+    --surface-nested: #f1f5f9;   
+    --text-main: #0f172a;        
+    --text-muted: #64748b;       
+    --primary: #6366f1;          
+    --primary-hover: #4f46e5;    
+    --primary-light: #eef2ff;    
+    --border: #e2e8f0;           
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --radius-lg: 16px;           
+    --radius-md: 10px;           
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+    --bg-main: #0b0f19;          
+    --surface: #151f32;          
+    --surface-nested: #1e293b;   
+    --text-main: #f8fafc;        
+    --text-muted: #94a3b8;       
+    --border: #243249;           
+    --primary-light: #1e1b4b;    
+    --shadow-sm: transparent;
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   RESET & STRUCTURES
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: var(--transition);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+main.container {
+    padding-top: 50px;
+    padding-bottom: 70px;
+    flex: 1;
+}
+
+/* ==========================================================================
+   NAVIGATION SYSTEM
+   ========================================================================== */
+.site-header {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 0;
+    transition: var(--transition);
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.nav a:hover {
+    color: var(--primary);
+}
+
+#theme-toggle {
+    background: var(--surface-nested);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+/* ==========================================================================
+   MAIN HERO CARD & GRIDS
+   ========================================================================== */
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    margin-bottom: 30px;
+}
+
+.hero-section {
+    text-align: center;
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+.hero-section h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.hero-section p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+    margin-top: 30px;
+}
+
+/* Internal Event Cards Layout */
+.grid .card {
+    padding: 0 !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.grid .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary);
+}
+
+.event-image-wrapper {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    background-color: var(--surface-nested);
+}
+
+.event-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.grid .card:hover .event-card-img {
+    transform: scale(1.04);
+}
+
+.event-card-body {
+    padding: 24px;
+    flex-grow: 1;
+}
+
+.event-card-body h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.event-card-body p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.event-meta {
+    font-size: 0.85rem;
+    background-color: var(--surface-nested);
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+}
+
+.grid .card form {
+    padding: 0 24px 24px 24px;
+}
+
+/* ==========================================================================
+   PREMIUM TABLES SYSTEM (Fixes squishing completely)
+   ========================================================================== */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+    background-color: var(--surface);
+}
+
+.table th {
+    background-color: var(--surface-nested);
+    color: var(--text-main);
+    font-weight: 700;
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--border);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    padding: 18px 20px;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table tr:hover td {
+    background-color: rgba(99, 102, 241, 0.03);
+}
+
+/* Dashboard Action Alignment */
+.actions-cell {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ==========================================================================
+   BUTTONS & INPUT CONTROL SYSTEM
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 11px 22px;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+}
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+.admin-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    background-color: var(--surface);
+    padding: 24px 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: auto;
+}
+/* ==========================================================================
+   FORM CONTROLS & AUTHENTICATION PAGES
+   ========================================================================== */
+.auth-card {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 40px;
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    color: var(--text-main);
+    background-color: var(--surface-nested);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    background-color: var(--surface);
+}
+
+.form-actions {
+    margin-top: 30px;
+}
+
+.form-actions .btn {
+    width: 100%;
+    font-size: 1.05rem;
+    padding: 14px;
+}
+
+/* Custom Alert Messages for Forms */
+.notice, .error { 
+    padding: 14px 16px; 
+    border-radius: var(--radius-md); 
+    margin-bottom: 24px; 
+    text-align: center;
+    font-weight: 500;
+}
+.notice { background-color: rgba(22, 101, 52, 0.1); color: #166534; border: 1px solid #166534; }
+.error { background-color: rgba(153, 27, 27, 0.1); color: #991b1b; border: 1px solid #991b1b; }
